@@ -1,0 +1,44 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  role      String // "reviewer" | "admin"
+  createdAt DateTime @default(now())
+}
+
+model Case {
+  id             String   @id @default(cuid())
+  customerName   String
+  country        String
+  documentType   String
+  riskScore      Int // 0-100
+  status         String   @default("pending") // pending | approved | rejected | escalated
+  decisionReason String?
+  createdAt      DateTime @default(now())
+
+  auditEvents AuditEvent[]
+}
+
+/// Append-only. Never updated or deleted.
+model AuditEvent {
+  id        String   @id @default(cuid())
+  caseId    String
+  actorName String
+  actorRole String
+  action    String // viewed | approved | rejected | escalated | overridden
+  reason    String?
+  timestamp DateTime @default(now())
+
+  case Case @relation(fields: [caseId], references: [id])
+
+  @@index([caseId])
+  @@index([timestamp])
+}
