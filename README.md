@@ -2,8 +2,8 @@
 
 A minimal internal **KYC (Know Your Customer) review tool** for a fintech
 compliance team. Reviewers work a queue of customer onboarding cases, open a
-case, and **Approve / Reject / Escalate** it. Every action — including simply
-viewing a case — is written to an **append-only audit log**. Admins can decide
+case, and **Approve / Reject / Escalate** it. Every action, including simply
+viewing a case is written to an **append-only audit log**. Admins can decide
 cases that reviewers have escalated.
 
 This is a **prototype**: everything external is mocked, but the core workflow
